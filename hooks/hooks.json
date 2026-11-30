@@ -1,0 +1,16 @@
+{
+  "description": "Antes de cada pedido, lembra o Claude de comparar a tarefa com o modelo da sessão. Mensagens curtas de confirmação (ok, segue, valeu) não recebem o lembrete. Não bloqueia nada e não muda o pedido.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/lembrete.js\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

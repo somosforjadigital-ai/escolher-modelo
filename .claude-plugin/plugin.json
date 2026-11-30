@@ -1,0 +1,11 @@
+{
+  "name": "escolher-modelo",
+  "version": "1.0.0",
+  "description": "Triagem de modelo antes de cada pedido no Claude Code: só avisa quando o modelo da sessão está errado para a tarefa (Haiku, Sonnet, Opus ou Fable), delega a subagente quando um modelo mais barato resolve, e sobe esforço ou modelo quando a mesma coisa falha repetidas vezes.",
+  "author": {
+    "name": "Forja Digital"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/somosforjadigital-ai/escolher-modelo",
+  "keywords": ["modelo", "custo", "haiku", "sonnet", "opus", "fable", "subagente", "pt-br"]
+}

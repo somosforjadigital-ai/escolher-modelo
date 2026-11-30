@@ -1,0 +1,16 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "escolher-modelo",
+  "description": "Triagem de modelo para o Claude Code, em português.",
+  "owner": {
+    "name": "Forja Digital"
+  },
+  "plugins": [
+    {
+      "name": "escolher-modelo",
+      "description": "Avisa quando o modelo da sessão está errado para a tarefa e delega a subagente quando um modelo mais barato resolve.",
+      "source": "./",
+      "category": "productivity"
+    }
+  ]
+}
