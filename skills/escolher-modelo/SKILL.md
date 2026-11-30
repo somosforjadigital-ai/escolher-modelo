@@ -1,6 +1,6 @@
 ---
 name: escolher-modelo
-description: Triagem de modelo antes de executar um pedido. Compara o modelo atual da sessão (Opus 5.5, Sonnet 5.5, Haiku 5.5 ou Fable 5.2) com o que a tarefa pede e só se manifesta quando o atual está errado — aí avisa qual usar e o comando /model, e para até o usuário trocar ou mandar seguir. Tarefa de perfil Haiku ou Sonnet vai para um subagente desse modelo sem interromper. Quando a mesma coisa falha repetidas vezes, sugere subir o esforço e depois o Fable. Acionada em toda mensagem por um hook UserPromptSubmit; também por /escolher-modelo, "qual modelo usar", "esse modelo serve", "troco de modelo".
+description: Model triage before running a request (choose-model / which model to use). Triagem de modelo antes de executar um pedido. Compara o modelo atual da sessão (Opus 5.5, Sonnet 5.5, Haiku 5.5 ou Fable 5.2) com o que a tarefa pede e só se manifesta quando o atual está errado — aí avisa qual usar e o comando /model, e para até o usuário trocar ou mandar seguir. Tarefa de perfil Haiku ou Sonnet vai para um subagente desse modelo sem interromper. Quando a mesma coisa falha repetidas vezes, sugere subir o esforço e depois o Fable. Acionada em toda mensagem por um hook UserPromptSubmit; também por /escolher-modelo, "qual modelo usar", "esse modelo serve", "troco de modelo".
 ---
 
 # Escolher modelo
@@ -8,6 +8,8 @@ description: Triagem de modelo antes de executar um pedido. Compara o modelo atu
 Triagem silenciosa feita **antes** de executar qualquer pedido. Se o modelo atual serve, não diga nada sobre modelo: só execute. A skill só aparece quando o modelo está errado.
 
 O modelo atual está escrito no seu próprio prompt de sistema ("You are powered by the model named ..."). Use isso; não pergunte ao usuário.
+
+**Idioma:** estas regras estão em português, mas todo aviso sai no idioma em que o usuário está escrevendo. Os exemplos de aviso abaixo são modelos: traduza-os. *(Rules are written in Portuguese; always answer in the user's language.)*
 
 ## Os personagens (preços oficiais por milhão de tokens, entrada / saída, conferidos em 11/11/2026)
 

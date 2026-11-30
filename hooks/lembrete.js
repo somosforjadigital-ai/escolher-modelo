@@ -23,6 +23,6 @@ process.stdin.on("end", () => {
     "Já está no modelo do perfil: só execute. Em modelo MAIS CARO que o perfil Haiku ou Sonnet: delegue a subagente desse modelo (se grande), avise numa linha e não pare. " +
     "Em modelo MAIS BARATO que o perfil, ou no Fable com tarefa de perfil Opus: modelo errado. " +
     "Modelo errado: diga qual, por quê e /model, e PARE até trocar ou 'segue'. " +
-    "Falha repetida, modelo fora desses quatro, pedido de Fable ou aviso com preço: leia a skill escolher-modelo (SKILL.md) antes."
+    "Falha repetida, modelo fora desses quatro, pedido de Fable ou aviso com preço: leia a skill escolher-modelo (SKILL.md) antes. Avisos sempre no idioma do usuário."
   );
 });

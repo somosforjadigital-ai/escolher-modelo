@@ -1,69 +1,71 @@
-# escolher-modelo
+# escolher-modelo — model triage for Claude Code
 
-Triagem de modelo para o [Claude Code](https://claude.com/claude-code), em português.
+**English** · [Português](README.pt-BR.md)
 
-Antes de cada pedido, o Claude compara a tarefa com o modelo da sessão. Se o modelo serve, ele não diz nada e só executa. Ele só se manifesta quando o modelo está errado:
+A [Claude Code](https://claude.com/claude-code) plugin that checks, before every request, whether the session's model fits the task. If it fits, it says nothing and gets to work. It only speaks up when the model is wrong:
 
-- **Modelo mais barato que a tarefa pede** (Sonnet num diagnóstico, Haiku numa decisão): avisa qual usar, mostra o `/model` e para até você trocar ou responder "segue".
-- **Modelo mais caro que a tarefa pede** (Opus classificando 200 mensagens): não para. Manda a parte repetitiva para um subagente Haiku ou Sonnet, avisa numa linha e confere o resultado.
-- **A mesma coisa falhando de novo:** sobe um degrau de cada vez: primeiro reproduzir o erro, depois subir o esforço, só então trocar de modelo.
-- **Conversa, pergunta, ajuste pequeno ou continuação:** nunca. Trocar de modelo no meio da sessão perde o cache e custa mais do que economiza.
+- **Model too weak for the task** (Sonnet on a diagnosis, Haiku on a decision): tells you which model to use, shows the `/model` command and waits until you switch or reply "go on".
+- **Model more expensive than the task needs** (Opus classifying 200 messages): doesn't stop. It hands the repetitive part to a Haiku or Sonnet subagent, says so in one line and checks the result.
+- **The same thing keeps failing:** climbs one step at a time. First reproduce the bug, then raise the effort level, and only then switch models.
+- **Chat, questions, small tweaks, continuing work:** never. Switching models mid-session drops the prompt cache and costs more than it saves.
 
-## Os perfis
+The rules are written in Portuguese; warnings always come out in the language you're writing in.
 
-| Modelo | Papel |
+## Profiles
+
+| Model | Role |
 |---|---|
-| Haiku | Volume e repetição: classificar, separar, extrair, resumir muitos itens curtos |
-| Sonnet | Tarefa com o mapa desenhado: plano aprovado, erro já localizado, especificação pronta |
-| Opus | O padrão: planejar, decidir, diagnosticar, código com várias partes, migração |
-| Fable | O chefão: o que o Opus em esforço alto já tentou e não resolveu |
+| Haiku | Volume and repetition: classify, sort, extract, summarize many short items |
+| Sonnet | The map is already drawn: approved plan, bug already located, full spec |
+| Opus | The default: plan, decide, diagnose, multi-part code, migrations |
+| Fable | The boss fight: what Opus at high effort already tried and couldn't solve |
 
-A tabela de preços no `SKILL.md` foi conferida em 11/11/2026 e tem validade de 60 dias. Vencida, a skill manda reconferir antes de citar preço.
+The price table in `SKILL.md` was checked on Nov 11, 2026 and is valid for 60 days. Once it expires, the skill re-checks before quoting any price.
 
-## Instalar
+## Install
 
-### Como plugin (recomendado)
+### As a plugin (recommended)
 
-No Claude Code:
+In Claude Code:
 
 ```
 /plugin marketplace add somosforjadigital-ai/escolher-modelo
 /plugin install escolher-modelo@escolher-modelo
 ```
 
-O hook já vem ligado. Precisa do `node` no PATH.
+The hook is enabled automatically. Requires `node` on your PATH.
 
-### À mão
+### By hand
 
-1. Copie `skills/escolher-modelo/` para `~/.claude/skills/escolher-modelo/`.
-2. Copie `hooks/lembrete.js` para a mesma pasta.
-3. No `~/.claude/settings.json`, acrescente (troque pelo caminho real da sua pasta):
+1. Copy `skills/escolher-modelo/` to `~/.claude/skills/escolher-modelo/`.
+2. Copy `hooks/lembrete.js` into the same folder.
+3. Add to `~/.claude/settings.json` (use your real path):
 
 ```json
 "hooks": {
   "UserPromptSubmit": [
-    { "hooks": [ { "type": "command", "command": "node /caminho/para/.claude/skills/escolher-modelo/lembrete.js" } ] }
+    { "hooks": [ { "type": "command", "command": "node /path/to/.claude/skills/escolher-modelo/lembrete.js" } ] }
   ]
 }
 ```
 
-## Como funciona
+## How it works
 
-- `hooks/lembrete.js` roda a cada mensagem (hook `UserPromptSubmit`) e injeta um lembrete curto no contexto do Claude. Você não vê o lembrete. Mensagens de confirmação ("ok", "segue", "valeu") são puladas.
-- `skills/escolher-modelo/SKILL.md` tem as regras completas, que o Claude lê quando o caso é difícil: falha repetida, modelo fora da tabela, pedido de Fable ou aviso com preço.
-- `skills/escolher-modelo/testes.md` e `gabarito.md` são a bateria de 19 casos usada para calibrar as regras em cada modelo. Rode de novo sempre que mudar uma regra.
+- `hooks/lembrete.js` runs on every message (`UserPromptSubmit` hook) and injects a short reminder into Claude's context. You don't see it. Short confirmations ("ok", "go on") are skipped.
+- `skills/escolher-modelo/SKILL.md` holds the full rules, which Claude reads for the hard cases: repeated failure, a model it doesn't know, an explicit Fable request, or a warning that quotes prices.
+- `skills/escolher-modelo/testes.md` and `gabarito.md` are a 19-case test battery with the expected answer per model, used to calibrate the rules. Re-run it whenever a rule changes.
 
-O lembrete não bloqueia nada, não muda o seu pedido e não manda dado para fora: é só texto impresso no terminal.
+The reminder never blocks anything, never changes your request and sends no data anywhere: it only prints text.
 
-## Limites
+## Limits
 
-- Os nomes de modelo (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2) são os de novembro de 2026. Com modelo novo, a skill avisa uma vez que a tabela precisa ser atualizada e não recomenda troca até isso acontecer.
-- A decisão é do Claude lendo as regras, não de um classificador. Erra às vezes. A bateria de testes existe para medir isso.
+- Model names (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2) are those of November 2026. With a new model, the skill says once that its table needs updating and won't recommend switching until it is.
+- The call is made by Claude reading the rules, not by a classifier. It gets it wrong sometimes; the test battery exists to measure that.
 
-## Contribuir
+## Contributing
 
-Issues e pull requests são bem-vindos, principalmente casos novos para a bateria (`testes.md` + `gabarito.md`) e a tabela atualizada quando sair modelo novo.
+Issues and pull requests are welcome, especially new test cases (`testes.md` + `gabarito.md`), results from running the battery on your model, and table updates when new models ship. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Licença
+## License
 
 [MIT](LICENSE)
