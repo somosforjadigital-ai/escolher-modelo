@@ -29,11 +29,12 @@ Notas:
 
 ## Rodadas
 
-As rodadas abaixo foram feitas com Sonnet 5.5 e Opus 5.5. Em 22/12/2026 só a tabela de modelos e as datas mudaram, sem mudança de regra, e a bateria não foi rodada de novo.
+As rodadas de 11/11/2026 foram feitas com Sonnet 5.5 e Opus 5.5; a de 22/12/2026, com Sonnet 5.6 e Opus 5.6. O teste é simulado: o modelo diz o que faria, sem executar a tarefa.
 
 | Data | Haiku | Sonnet | Opus | Fable (simulado pelo Opus) | Mudança depois |
 |---|---|---|---|---|---|
 | 11/11/2026 | 16/16 | 16/16 | 16/16 | 16/16 | regra 1 por cima de todas; medida de tamanho (3 arquivos / 5 passos); critério de chefão de saída; Fable sem degrau acima avisa numa linha |
 | 11/11/2026 (casos 17-19) | — | 3/3 | — | — | reconferir preço só quando o aviso cita preço; "Sonnet 6" conta como fora da tabela; regra 1 vale também para modelo fora da tabela |
 | 11/11/2026 (lembrete enxuto, só o lembrete nos casos 1-11 e 16) | 13/19 → 18/19 | 19/19 | 19/19 | 16/16 | 1ª versão do enxuto falhou no Haiku (delegava Haiku para Haiku, não pedia Sonnet); reescrito com "mais caro delega, mais barato avisa"; erro restante: comentar tabela vencida sem citar preço (regra explicitada no SKILL.md) |
+| 22/12/2026 (só o lembrete nos casos 1-11 e 16, regras completas nos demais) | 18/19 | 19/19 | 19/19 | 16/16 | nenhuma; Haiku errou o 17 de novo (comentou a tabela vencida sem precisar), erro que não para o trabalho |
 - 7: delegar exige briefing; se o README está no repo, o subagente consegue sozinho, então SUB-SONNET é preferível em Opus.
