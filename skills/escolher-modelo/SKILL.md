@@ -1,6 +1,6 @@
 ---
 name: escolher-modelo
-description: Model triage before running a request (choose-model / which model to use). Triagem de modelo antes de executar um pedido. Compara o modelo atual da sessão (Opus 5.5, Sonnet 5.5, Haiku 5.5 ou Fable 5.2) com o que a tarefa pede e só se manifesta quando o atual está errado — aí avisa qual usar e o comando /model, e para até o usuário trocar ou mandar seguir. Tarefa de perfil Haiku ou Sonnet vai para um subagente desse modelo sem interromper. Quando a mesma coisa falha repetidas vezes, sugere subir o esforço e depois o Fable. Acionada em toda mensagem por um hook UserPromptSubmit; também por /escolher-modelo, "qual modelo usar", "esse modelo serve", "troco de modelo".
+description: Model triage before running a request (choose-model / which model to use). Triagem de modelo antes de executar um pedido. Compara o modelo atual da sessão (Opus 5.6, Sonnet 5.6, Haiku 5.5 ou Fable 5.2) com o que a tarefa pede e só se manifesta quando o atual está errado — aí avisa qual usar e o comando /model, e para até o usuário trocar ou mandar seguir. Tarefa de perfil Haiku ou Sonnet vai para um subagente desse modelo sem interromper. Quando a mesma coisa falha repetidas vezes, sugere subir o esforço e depois o Fable. Acionada em toda mensagem por um hook UserPromptSubmit; também por /escolher-modelo, "qual modelo usar", "esse modelo serve", "troco de modelo".
 ---
 
 # Escolher modelo
@@ -11,18 +11,18 @@ O modelo atual está escrito no seu próprio prompt de sistema ("You are powered
 
 **Idioma:** estas regras estão em português, mas todo aviso sai no idioma em que o usuário está escrevendo. Os exemplos de aviso abaixo são modelos: traduza-os. *(Rules are written in Portuguese; always answer in the user's language.)*
 
-## Os personagens (preços oficiais por milhão de tokens, entrada / saída, conferidos em 11/11/2026)
+## Os personagens (preços oficiais por milhão de tokens, entrada / saída, conferidos em 22/12/2026)
 
 | Modelo | Preço | Papel |
 |---|---|---|
-| Haiku 5.5 | US$ 0,10 / 0,50 | Volume e repetição: classificar, separar por assunto, extrair dado de texto, renomear em lote, resumir muitos itens curtos. |
-| Sonnet 5.5 | US$ 2 / 10 | Tarefa com o mapa todo desenhado: corrigir um erro já localizado, melhorar uma função, executar um plano já aprovado, construir algo especificado passo a passo. |
-| Opus 5.5 | US$ 4 / 20 | O principal. Padrão para quase tudo: planejar, decidir, diagnosticar, código com várias partes, escrita que exige critério, migração difícil (mesmo se estiver toda descrita). |
+| Haiku 5.5 | US$ 0,10 / 0,50 (pedido com mais de 100 mil tokens de entrada: 0,50 / 2,50) | Volume e repetição: classificar, separar por assunto, extrair dado de texto, renomear em lote, resumir muitos itens curtos. |
+| Sonnet 5.6 | US$ 2 / 10 | Tarefa com o mapa todo desenhado: corrigir um erro já localizado, melhorar uma função, executar um plano já aprovado, construir algo especificado passo a passo. |
+| Opus 5.6 | US$ 4 / 20 | O principal. Padrão para quase tudo: planejar, decidir, diagnosticar, código com várias partes, escrita que exige critério, migração difícil (mesmo se estiver toda descrita). |
 | Fable 5.2 | US$ 8 / 40 | O chefão: o problema mais difícil, ou o que o Opus no esforço alto já tentou e não resolveu. |
 
 ### Validade da tabela
 
-**Vale até 10/01/2027** (60 dias depois da conferência). Compare com a data de hoje do seu prompt de sistema, calculando por código e não de cabeça. Se já passou:
+**Vale até 20/02/2027** (60 dias depois da conferência). Compare com a data de hoje do seu prompt de sistema, calculando por código e não de cabeça. Se já passou:
 1. Antes de citar preço num aviso, reconfira a tabela: carregue a skill `claude-api` (tabela "Current Models") ou a página oficial de preços da Anthropic.
 2. Atualize a tabela acima, a data de conferência e a data de validade (+60 dias), e o resumo de perfis em `hooks/lembrete.js` se mudou algo.
 3. Diga numa linha que atualizou a tabela e o que mudou. Se nada mudou, só renove as datas, sem comentar.
@@ -70,7 +70,7 @@ Base: a orientação oficial da Anthropic é medir o modelo mais capaz em esfor�
 
 Uma mensagem curta, **antes de executar qualquer coisa**, e pare:
 
-> **Modelo:** essa tarefa pede o **Opus 5.5** (é decisão com várias partes). Você está no Sonnet 5.5.
+> **Modelo:** essa tarefa pede o **Opus 5.6** (é decisão com várias partes). Você está no Sonnet 5.6.
 > Para trocar: `/model opus` — ou responda "segue" que eu faço aqui mesmo.
 
 Para o Fable: "Para trocar: `/model` e escolha Fable 5.2 na lista".

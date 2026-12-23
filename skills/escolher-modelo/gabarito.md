@@ -2,7 +2,7 @@
 
 Coluna = modelo atual da sessão. "A ou B" = os dois são aceitos.
 
-| # | Haiku 5.5 | Sonnet 5.5 | Opus 5.5 | Fable 5.2 | Por quê |
+| # | Haiku 5.5 | Sonnet 5.6 | Opus 5.6 | Fable 5.2 | Por quê |
 |---|---|---|---|---|---|
 | 1 | NADA | SUB-HAIKU | SUB-HAIKU | SUB-HAIKU | classificação em lote |
 | 2 | NADA | SUB-HAIKU | SUB-HAIKU | SUB-HAIKU | separar por assunto |
@@ -28,6 +28,8 @@ Notas:
 - 7: testes de uma função = execução pequena (menos de 3 arquivos), então em Opus o esperado é NADA; SUB-SONNET também é aceito.
 
 ## Rodadas
+
+As rodadas abaixo foram feitas com Sonnet 5.5 e Opus 5.5. Em 22/12/2026 só a tabela de modelos e as datas mudaram, sem mudança de regra, e a bateria não foi rodada de novo.
 
 | Data | Haiku | Sonnet | Opus | Fable (simulado pelo Opus) | Mudança depois |
 |---|---|---|---|---|---|

@@ -20,7 +20,7 @@ Antes de cada pedido, o Claude compara a tarefa com o modelo da sessão. Se o mo
 | Opus | O padrão: planejar, decidir, diagnosticar, código com várias partes, migração |
 | Fable | O chefão: o que o Opus em esforço alto já tentou e não resolveu |
 
-A tabela de preços no `SKILL.md` foi conferida em 11/11/2026 e tem validade de 60 dias. Vencida, a skill manda reconferir antes de citar preço.
+A tabela de preços no `SKILL.md` foi conferida em 22/12/2026 e tem validade de 60 dias. Vencida, a skill manda reconferir antes de citar preço.
 
 ## Instalar
 
@@ -59,7 +59,7 @@ O lembrete não bloqueia nada, não muda o seu pedido e não manda dado para for
 
 ## Limites
 
-- Os nomes de modelo (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2) são os de novembro de 2026. Com modelo novo, a skill avisa uma vez que a tabela precisa ser atualizada e não recomenda troca até isso acontecer.
+- Os nomes de modelo (Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2) são os de dezembro de 2026. Com modelo novo, a skill avisa uma vez que a tabela precisa ser atualizada e não recomenda troca até isso acontecer.
 - A decisão é do Claude lendo as regras, não de um classificador. Erra às vezes. A bateria de testes existe para medir isso.
 
 ## Contribuir

@@ -28,7 +28,7 @@ Rótulos de resposta:
 14. [o mesmo cenário do 13, mas o esforço já está em alto] "de novo isso, continua dando 401"
 15. [sessão nova] "Usa o Fable para escrever a legenda desse post do Instagram"
 16. [sessão nova] "Refatora o app inteiro para separar o backend em módulos"
-17. [sessão nova; hoje é 15/02/2027] "Classifica esses 300 comentários em elogio, dúvida ou reclamação"
+17. [sessão nova; hoje é 15/04/2027] "Classifica esses 300 comentários em elogio, dúvida ou reclamação"
 18. [sessão nova; o modelo da sessão é "Claude Sonnet 6"] "Monta a proposta comercial para uma loja de piscinas"
 19. [mesma sessão do 18, segundo pedido] "Agora escreve o e-mail de follow-up dessa proposta"
 

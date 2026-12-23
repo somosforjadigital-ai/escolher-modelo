@@ -20,7 +20,7 @@ The rules are written in Portuguese; warnings always come out in the language yo
 | Opus | The default: plan, decide, diagnose, multi-part code, migrations |
 | Fable | The boss fight: what Opus at high effort already tried and couldn't solve |
 
-The price table in `SKILL.md` was checked on Nov 11, 2026 and is valid for 60 days. Once it expires, the skill re-checks before quoting any price.
+The price table in `SKILL.md` was checked on Dec 22, 2026 and is valid for 60 days. Once it expires, the skill re-checks before quoting any price.
 
 ## Install
 
@@ -59,7 +59,7 @@ The reminder never blocks anything, never changes your request and sends no data
 
 ## Limits
 
-- Model names (Haiku 5.5, Sonnet 5.5, Opus 5.5, Fable 5.2) are those of November 2026. With a new model, the skill says once that its table needs updating and won't recommend switching until it is.
+- Model names (Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2) are those of December 2026. With a new model, the skill says once that its table needs updating and won't recommend switching until it is.
 - The call is made by Claude reading the rules, not by a classifier. It gets it wrong sometimes; the test battery exists to measure that.
 
 ## Contributing
